@@ -9,6 +9,13 @@ Página web que muestra el pronóstico del tiempo de una semana, con las medias 
 
 <img src="assets/separador.svg" alt="" width="100%">
 
+## Enlaces
+
+- **Despliegue:** https://berthagarrastacho.github.io/Modulo3MasterTarea1/
+- **Repositorio:** https://github.com/BerthaGarrastacho/Modulo3MasterTarea1.git
+
+<img src="assets/separador.svg" alt="" width="100%">
+
 ## Cómo verlo
 
 Abre `index.html` en el navegador. Hace falta conexión a internet para cargar Bootstrap y sus iconos.
