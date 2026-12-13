@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="Pronóstico semanal">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe3f4"/>
+      <stop offset="0.55" stop-color="#ffc7ed"/>
+      <stop offset="1" stop-color="#b94685"/>
+    </linearGradient>
+    <linearGradient id="esfera" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#b94685" stop-opacity="0.35"/>
+    </linearGradient>
+    <clipPath id="marco"><rect width="900" height="220" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#marco)">
+    <rect width="900" height="220" fill="url(#fondo)"/>
+    <circle cx="840" cy="10" r="110" fill="url(#esfera)"/>
+    <circle cx="40" cy="240" r="130" fill="#4a1942" fill-opacity="0.45"/>
+  </g>
+  <rect x="150" y="50" width="600" height="120" rx="28" fill="#ffffff" fill-opacity="0.45" stroke="#ffffff" stroke-opacity="0.8"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="450" y="112" font-size="44" font-weight="bold" fill="#710135">Pronóstico semanal</text>
+    <text x="450" y="145" font-size="18" fill="#4a1942">El tiempo de la semana con consejos para fotógrafos</text>
+  </g>
+</svg>

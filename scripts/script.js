@@ -160,4 +160,4 @@ document.getElementById("mediaMin").textContent =
 document.getElementById("mediaMax").textContent =
     `Media de temperaturas máximas: ${mediaMaxima.toFixed(1)} °C`;
 document.getElementById("mediavelocidadTiempo").textContent =
-    `Media de velocidad de Viento: ${mediavelocidadTiempo.toFixed(1)} °C`;
+    `Media de velocidad de Viento: ${mediavelocidadTiempo.toFixed(1)} km/h`;
