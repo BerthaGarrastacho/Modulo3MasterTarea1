@@ -5,16 +5,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pronóstico semanal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="styles.css" />
     <script src="scripts/script.js" defer></script>
 </head>
 
-<body>
-    <h1>Pronóstico semanal</h1>
-    <div id="listado-pronostico"></div>
-    <div id="resumen-medias">
-        <div id="mediaMin" class="tarjeta-media"></div>
-        <div id="mediaMax" class="tarjeta-media"></div>
+<body class="m-0 min-vh-100">
+    <h1 class="fw-normal">Pronóstico semanal</h1>
+    <div id="listado-pronostico" class="d-grid gap-3 overflow-x-auto px-2 pt-2"></div>
+    <div id="resumen-medias" class="d-grid gap-3 px-2">
+        <div id="mediaMin" class="tarjeta-media p-4 text-center fw-medium"></div>
+        <div id="mediaMax" class="tarjeta-media p-4 text-center fw-medium"></div>
     </div>
 </body>
 

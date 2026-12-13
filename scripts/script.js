@@ -1,39 +1,35 @@
 const clima = [
     {
         sitClima: "soleado",
-        iconSvg: "url"
+        iconSvg: '<i class="bi bi-sun-fill"></i>'
     },
     {
         sitClima: "pacialmente nublado",
-        iconSvg: "url"
+        iconSvg: '<i class="bi bi-cloud-sun-fill"></i>'
     },
     {
         sitClima: "nublado",
-        iconSvg: "url"
+        iconSvg: '<i class="bi bi-cloudy-fill"></i>'
     },
     {
         sitClima: "lluvias",
-        iconSvg: "url"
+        iconSvg: '<i class="bi bi-cloud-rain-fill"></i>'
     },
     {
         sitClima: "tormentas electricas",
-        iconSvg: "url"
+        iconSvg: '<i class="bi bi-cloud-lightning-rain-fill"></i>'
     },
     {
         sitClima: "granizo",
-        iconSvg: "url"
+        iconSvg: '<i class="bi bi-cloud-snow-fill"></i>'
     },
     {
         sitClima: "nieve",
-        iconSvg: "url"
+        iconSvg: '<i class="bi bi-snow2"></i>'
     },
     {
         sitClima: "tormenta de nieve",
-        iconSvg: "url"
-    },
-    {
-        sitClima: "lluvias",
-        iconSvg: "url"
+        iconSvg: '<i class="bi bi-cloud-sleet-fill"></i>'
     },
 ]
 const objectwather = [
@@ -95,7 +91,7 @@ const listadoPronostico = document.getElementById("listado-pronostico");
 
 objectwather.forEach((dia) => {
     const tarjeta = document.createElement("div");
-    tarjeta.className = "tarjeta-pronostico";
+    tarjeta.className = "tarjeta-pronostico text-center px-3";
     const mediaDia = (dia.minT + dia.maxT) / 2;
     const esDiaActual = dia.diaSemana.toLocaleLowerCase("es-ES") === diaActual;
     if (esDiaActual) {
@@ -103,20 +99,37 @@ objectwather.forEach((dia) => {
     }
 
     const titulo = document.createElement("h2");
+    titulo.className = "m-0 mb-3 fw-normal";
     titulo.textContent = esDiaActual ? `${dia.diaSemana} (Hoy)` : dia.diaSemana;
     tarjeta.appendChild(titulo);
 
+    const iconoClima = document.createElement("span");
+    iconoClima.className = "icono-clima d-flex align-items-center justify-content-center rounded-circle lh-1 mx-auto mt-2";
+    iconoClima.innerHTML = dia.situacionClimatologica.iconSvg;
+    tarjeta.appendChild(iconoClima);
+
+    if (esDiaActual) {
+        titulo.classList.add("text-white");
+        iconoClima.classList.add("text-white");
+    }
+
     const datos = [
-        `${dia.situacionClimatologica.sitClima}`,
-        `MIN: ${dia.minT}`,
-        `MAX: ${dia.maxT}`,
-        `Media del día: ${mediaDia.toFixed(1)} °C`,
-        `Vel. viento: ${dia.speedWind}`
+        { texto: `MIN: ${dia.minT} °C`, icono: "bi bi-arrow-down-circle-fill" },
+        { texto: `MAX: ${dia.maxT} °C`, icono: "bi bi-arrow-up-circle-fill" },
+        { texto: `Temp. Media: ${mediaDia.toFixed(1)} °C`, icono: "bi bi-thermometer-half" },
+        { texto: `Vel. viento: \n ${dia.speedWind} km/h`, icono: "bi bi-wind" }
     ];
 
     datos.forEach((dato) => {
         const parrafo = document.createElement("p");
-        parrafo.textContent = dato;
+        parrafo.className = "my-2";
+        if (dato.icono) {
+            const iconoMaximo = document.createElement("i");
+            iconoMaximo.className = dato.icono;
+            iconoMaximo.setAttribute("aria-hidden", "true");
+            parrafo.append(iconoMaximo, " ");
+        }
+        parrafo.append(dato.texto);
         tarjeta.appendChild(parrafo);
     });
 
