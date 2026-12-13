@@ -59,13 +59,30 @@ body::after {
     background: linear-gradient(35deg, rgb(74 25 66 / 70%), rgb(255 199 237 / 60%));
 }
 
+/* Título de cristal con degradado de burdeos a rosa */
 h1 {
-    margin: 0 0 2rem;
-    padding-left: 1.25rem;
-    border-left: 2px solid var(--burdeos);
-    color: var(--berenjena);
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1.5rem;
+    padding: 0.15em 0.1em;
     font-family: var(--fuente-titulos);
-    letter-spacing: 0.08em;
+    font-size: clamp(2rem, 7vw, 5rem);
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-align: center;
+    background:
+        /* brillo superior, para mantener el efecto cristal */
+        linear-gradient(180deg, rgba(59, 1, 31, 0.237) 10%, transparent 85%, rgba(65, 1, 35, 0.2) 90%),
+        linear-gradient(90deg,  #fda8d8d0 30%, #ffb3ded5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.8px rgb(255 255 255 / 95%);
+    /* Bisel, grosor y sombra proyectada; text-shadow taparía el cristal */
+    filter:
+        drop-shadow(-0.8px -0.8px 0 #fff)
+        drop-shadow(1px 2px 1px rgb(113 1 53 / 30%))
+        drop-shadow(8px 12px 12px rgb(113 1 53 / 22%));
 }
 
 #listado-pronostico {
@@ -109,6 +126,16 @@ h1 {
 
 .tarjeta-pronostico p {
     font-size: 0.95rem;
+}
+
+.tarjeta-pronostico .mensaje-foto {
+    border-top: 1px solid rgb(113 1 53 / 25%);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.tarjeta-pronostico.hoy .mensaje-foto {
+    border-top-color: rgb(255 255 255 / 35%);
 }
 
 .tarjeta-pronostico.hoy {
@@ -162,8 +189,6 @@ h1 {
 
     h1 {
         margin-bottom: 1rem;
-        padding-left: 0.75rem;
-        font-size: 1.6rem;
     }
 
     #listado-pronostico {
@@ -187,5 +212,28 @@ h1 {
     .tarjeta-media {
         background: rgb(255 227 244 / 85%);
         font-size: 0.9rem;
+    }
+}
+
+/* Las tarjetas crecen al pasar el cursor (solo en dispositivos con ratón) */
+.tarjeta-pronostico,
+.tarjeta-media {
+    transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+    .tarjeta-pronostico:hover {
+        transform: scale(1.04);
+    }
+
+    .tarjeta-media:hover {
+        transform: scale(1.02);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta-pronostico,
+    .tarjeta-media {
+        transition: none;
     }
 }

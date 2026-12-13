@@ -1,35 +1,43 @@
 const clima = [
     {
         sitClima: "soleado",
-        iconSvg: '<i class="bi bi-sun-fill"></i>'
+        iconSvg: '<i class="bi bi-sun-fill"></i>',
+        message: "Aprovecha la hora dorada: luz cálida para retratos."
     },
     {
         sitClima: "pacialmente nublado",
-        iconSvg: '<i class="bi bi-cloud-sun-fill"></i>'
+        iconSvg: '<i class="bi bi-cloud-sun-fill"></i>',
+        message: "Las nubes dan cielos con textura. Ideal para paisajes."
     },
     {
         sitClima: "nublado",
-        iconSvg: '<i class="bi bi-cloudy-fill"></i>'
+        iconSvg: '<i class="bi bi-cloudy-fill"></i>',
+        message: "Luz suave y sin sombras duras: perfecta para retratos."
     },
     {
         sitClima: "lluvias",
-        iconSvg: '<i class="bi bi-cloud-rain-fill"></i>'
+        iconSvg: '<i class="bi bi-cloud-rain-fill"></i>',
+        message: "Busca reflejos en los charcos y no olvides proteger tu cámara."
     },
     {
         sitClima: "tormentas electricas",
-        iconSvg: '<i class="bi bi-cloud-lightning-rain-fill"></i>'
+        iconSvg: '<i class="bi bi-cloud-lightning-rain-fill"></i>',
+        message: "Fotografía rayos desde un lugar cubierto, con trípode. recuerda usar botas de caucho"
     },
     {
         sitClima: "granizo",
-        iconSvg: '<i class="bi bi-cloud-snow-fill"></i>'
+        iconSvg: '<i class="bi bi-cloud-snow-fill"></i>',
+        message: "Resguarda tu equipo y prueba foto en un interior desde la ventana."
     },
     {
         sitClima: "nieve",
-        iconSvg: '<i class="bi bi-snow2"></i>'
+        iconSvg: '<i class="bi bi-snow2"></i>',
+        message: "Sube la exposición (+1 EV) para que la nieve salga blanca."
     },
     {
         sitClima: "tormenta de nieve",
-        iconSvg: '<i class="bi bi-cloud-sleet-fill"></i>'
+        iconSvg: '<i class="bi bi-cloud-sleet-fill"></i>',
+        message: "Quédate a cubierto y lleva baterías de repuesto. Aunque yo no recomendaría salir."
     },
 ]
 const objectwather = [
@@ -133,13 +141,23 @@ objectwather.forEach((dia) => {
         tarjeta.appendChild(parrafo);
     });
 
+    const mensaje = document.createElement("p");
+    mensaje.className = "mensaje-foto mt-3 mb-0 pt-3";
+    const iconoCamara = document.createElement("i");
+    iconoCamara.className = "bi bi-camera-fill";
+    iconoCamara.setAttribute("aria-hidden", "true");
+    mensaje.append(iconoCamara, " ", dia.situacionClimatologica.message);
+    tarjeta.appendChild(mensaje);
+
     listadoPronostico.appendChild(tarjeta);
 });
 
 const mediaMinima = objectwather.reduce((suma, dia) => suma + dia.minT, 0) / objectwather.length;
 const mediaMaxima = objectwather.reduce((suma, dia) => suma + dia.maxT, 0) / objectwather.length;
-
+const mediavelocidadTiempo = objectwather.reduce((suma, dia) => suma + dia.speedWind, 0) / objectwather.length;
 document.getElementById("mediaMin").textContent =
     `Media de temperaturas mínimas: ${mediaMinima.toFixed(1)} °C`;
 document.getElementById("mediaMax").textContent =
     `Media de temperaturas máximas: ${mediaMaxima.toFixed(1)} °C`;
+document.getElementById("mediavelocidadTiempo").textContent =
+    `Media de velocidad de Viento: ${mediavelocidadTiempo.toFixed(1)} °C`;
