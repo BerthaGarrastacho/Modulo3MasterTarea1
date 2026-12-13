@@ -1,0 +1,67 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+    background-color: #f3f6fa;
+    color: #233044;
+}
+
+#listado-pronostico {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.75rem;
+    overflow-x: auto;
+}
+
+.tarjeta-pronostico {
+    min-width: 0;
+    padding: 0.8rem;
+    background-color: white;
+    border: 1px solid #d5deea;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+}
+
+.tarjeta-pronostico h2 {
+    margin-top: 0;
+    color: #1769aa;
+    font-size: 1.1rem;
+}
+
+.tarjeta-pronostico p {
+    margin: 0.5rem 0;
+}
+
+.tarjeta-pronostico.hoy {
+    background-color: #e6f4ea;
+    border: 2px solid #2e8b57;
+}
+
+.tarjeta-pronostico.hoy h2 {
+    color: #2e8b57;
+}
+
+#resumen-medias {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.tarjeta-media {
+    padding: 1rem;
+    background-color: #e8eef7;
+    border: 1px solid #c7d4e5;
+    border-radius: 0.75rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    #listado-pronostico {
+        grid-template-columns: repeat(7, minmax(140px, 1fr));
+    }
+
+    #resumen-medias {
+        grid-template-columns: 1fr;
+    }
+}
